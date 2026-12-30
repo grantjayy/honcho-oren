@@ -472,7 +472,7 @@ def test_config_toml_example_uses_nested_model_config_sections() -> None:
     assert config_data["embedding"]["VECTOR_DIMENSIONS"] == 1024
     assert summary_config.model == "x-ai/grok-4.3"
     assert config_data["summary"]["ENABLED"] is False
-    assert dream.DEDUCTION_MODEL_CONFIG.model == "meta/muse-spark-1.3-contributor"
+    assert dream.DEDUCTION_MODEL_CONFIG.model == "meta/muse-spark-1.3"
     assert dream.INDUCTION_MODEL_CONFIG.model == "openai/gpt-6-luna"
 
 
