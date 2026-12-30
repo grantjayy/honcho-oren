@@ -432,7 +432,7 @@ def test_config_toml_example_uses_nested_model_config_sections() -> None:
     # calls a public endpoint and names its own key, so none of them falls
     # back to the global LLM_OPENAI_API_KEY.
     assert deriver_config.transport == "openai"
-    assert deriver_config.model == "meta/muse-spark-1.2-contributor"
+    assert deriver_config.model == "meta/muse-spark-1.2"
     assert deriver_config.thinking_effort == "medium"
     assert deriver_config.max_output_tokens == 16000
     assert deriver_config.overrides.base_url == "https://openrouter.ai/api/v1"
@@ -472,7 +472,7 @@ def test_config_toml_example_uses_nested_model_config_sections() -> None:
     assert config_data["embedding"]["VECTOR_DIMENSIONS"] == 1024
     assert summary_config.model == "x-ai/grok-4.3"
     assert config_data["summary"]["ENABLED"] is False
-    assert dream.DEDUCTION_MODEL_CONFIG.model == "meta/muse-spark-1.3-contributor"
+    assert dream.DEDUCTION_MODEL_CONFIG.model == "meta/muse-spark-1.3"
     assert dream.INDUCTION_MODEL_CONFIG.model == "openai/gpt-6-luna"
 
 

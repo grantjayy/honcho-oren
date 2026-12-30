@@ -86,17 +86,17 @@ An existing Honcho database with 1536-dimension embeddings cannot switch in plac
 
 | Slot | Model (effort) | Fallback |
 | --- | --- | --- |
-| Deriver | `meta/muse-spark-1.2-contributor` (medium) | `x-ai/grok-4.3` |
+| Deriver | `meta/muse-spark-1.2` (medium) | `x-ai/grok-4.3` |
 | Dialectic, every level | `meta/muse-wonder` (high) | see below |
 | Summary (off) | `x-ai/grok-4.3` (medium) | none |
-| Dream deduction | `meta/muse-spark-1.3-contributor` (high) | none |
+| Dream deduction | `meta/muse-spark-1.3` (high) | none |
 | Dream induction | `openai/gpt-6-luna` (high) | none |
 | Embeddings | `voyage-4-large` | none |
 | Rerank | `rerank-2.5` | vector order |
 
 The dialectic fallbacks are `openai/gpt-oss-120b` for `minimal` and `low`, `x-ai/grok-4.3` for `medium`, and `openai/gpt-5.5` for `high` and `max`.
 
-The two `-contributor` models are Meta's discounted mode. In this mode Meta may use your prompts and the replies to train its models. For the standard mode, use `meta/muse-spark-1.2` and `meta/muse-spark-1.3` instead, at a higher price.
+Earlier versions of this file used the discounted `-contributor` variants of Muse Spark. OpenRouter no longer lists them, so replace those names in an existing `config.toml`.
 
 Our own setup runs Muse Wonder in Meta's Contributor mode. That mode has no public pay-as-you-go API, so the example uses Standard mode. Standard mode costs about $4 input and $20 output per million tokens. Dialectic runs only on request.
 
@@ -165,9 +165,9 @@ Use this list to estimate cost. The `LLM_CALL` lines in `logs/deriver.log` and `
 - **Dialectic:** only when a client calls peer or workspace chat (`POST /v3/workspaces/{workspace_id}/peers/{peer_id}/chat` or `POST /v3/workspaces/{workspace_id}/chat`). It runs up to 3, 5, 2, 4 or 10 tool rounds for the `minimal` to `max` levels.
 - **Summary:** off.
 
-OpenRouter list prices on 2026-12-11, in US dollars per million input and output tokens:
+OpenRouter list prices on 2026-12-30, in US dollars per million input and output tokens:
 
-- Muse Spark contributor: 0.10 and 0.20.
+- Muse Spark 1.2 and 1.3: 1.25 and 4.25.
 - Muse Wonder: 4.00 and 20.00.
 - Grok 4.3: 1.25 and 2.50.
 - GPT-6 Luna: 0.10 and 0.50.
