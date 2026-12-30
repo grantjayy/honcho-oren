@@ -432,7 +432,7 @@ def test_config_toml_example_uses_nested_model_config_sections() -> None:
     # calls a public endpoint and names its own key, so none of them falls
     # back to the global LLM_OPENAI_API_KEY.
     assert deriver_config.transport == "openai"
-    assert deriver_config.model == "meta/muse-spark-1.2-contributor"
+    assert deriver_config.model == "meta/muse-spark-1.2"
     assert deriver_config.thinking_effort == "medium"
     assert deriver_config.max_output_tokens == 16000
     assert deriver_config.overrides.base_url == "https://openrouter.ai/api/v1"

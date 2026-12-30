@@ -33,7 +33,7 @@ from src.llm.structured_output import (
 from src.llm.types import LLMTelemetryContext
 from src.utils.representation import PromptRepresentation
 
-_MODEL = "meta/muse-spark-1.2-contributor"
+_MODEL = "meta/muse-spark-1.2"
 
 
 def _plan(*, is_fallback: bool = False, attempt: int = 1) -> AttemptPlan:
@@ -41,12 +41,12 @@ def _plan(*, is_fallback: bool = False, attempt: int = 1) -> AttemptPlan:
     # the configured effort lives on selected_config. The log must report it.
     return AttemptPlan(
         provider="openai",
-        model="meta/muse-spark-1.2-contributor",
+        model="meta/muse-spark-1.2",
         client=object(),  # pyright: ignore[reportArgumentType]
         thinking_budget_tokens=None,
         reasoning_effort=None,
         selected_config=ModelConfig(
-            model="meta/muse-spark-1.2-contributor",
+            model="meta/muse-spark-1.2",
             transport="openai",
             thinking_effort="medium",
         ),
@@ -64,7 +64,7 @@ def test_success_logs_model_effort_and_tokens(
             plan=_plan(),
             telemetry=LLMTelemetryContext(call_purpose="deriver.representation"),
             provider="openai",
-            model="meta/muse-spark-1.2-contributor",
+            model="meta/muse-spark-1.2",
             max_tokens=16000,
             started_at=time.perf_counter(),
             messages=[],
@@ -86,7 +86,7 @@ def test_success_logs_model_effort_and_tokens(
     assert len(lines) == 1
     line = lines[0]
     assert "purpose=deriver.representation" in line
-    assert "model=meta/muse-spark-1.2-contributor" in line
+    assert "model=meta/muse-spark-1.2" in line
     assert "effort=medium" in line
     assert "attempt=1/3" in line
     assert "fallback=false" in line
